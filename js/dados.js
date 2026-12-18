@@ -1,0 +1,54 @@
+/* Página de links · DADOS PUBLICADOS (Leilane Scherma)
+   Tudo o que aparece na página sai daqui. O painel edita uma cópia destes dados; publicar gera de novo o HTML.
+   - Os blocos do meio aparecem na ordem da lista "blocos". Um bloco com visivel em false some da página, mas o
+     texto dele continua neste arquivo: o que não pode ir ao ar sai daqui, não se esconde.
+   - Nos títulos, a palavra entre asteriscos sai em itálico: "Onde eu *atuo.*".
+   - Imagens: caminho relativo à página, com largura e altura reais.
+   - Blocos disponíveis: frentes, sobre, cursos, videos, escritorio, servicos, agenda e redes.
+   - Só o que é público e conferido: bio do Instagram, botões do Linktree e o canal do YouTube.
+   - Página da mentoria: sem promessa de ganho e sem chamada com data vencida; a advocacia fica fora desta página. */
+window.LK_DADOS = {
+  versao: 1,
+  chaves: { modo: 'l05-modo', vinheta: 'l05-vinheta', rascunho: 'l05-rascunho', entrou: 'l05-painel' },
+  conselho: {"sigla":"NENHUM","simbolo":"","aviso":"","rotuloRegistro":"","dicaRegistro":"","nomeCartao":"Cartão do espaço"},
+  meta: { descricao: 'Leilane Scherma, mentora de corretores de imóveis em São José dos Campos (SP): Mentoria SDI, Método IAV, contato pelo WhatsApp e redes.' },
+  perfil: {
+    nome: 'Leilane Scherma',
+    profissao: 'Mentora de corretores de imóveis',
+    linha: 'Mentoria para corretores de imóveis',
+    local: 'São José dos Campos · SP',
+    retrato: { enquadramento: 'meio-corpo', src: 'assets/retrato.webp', largura: 871, altura: 1212, alt: 'Leilane Scherma de blusa branca, com as mãos unidas, em retrato de estúdio.' }
+  },
+  principal: {
+    visivel: true,
+    texto: 'Falar sobre a mentoria',
+    numero: '5512997146817',
+    mensagem: 'Olá, Leilane! Vim pela sua página e quero saber da mentoria.'
+  },
+  blocos: [
+    {
+      id: 'mentoria', tipo: 'servicos', visivel: true, indice: 'Mentoria',
+      etiqueta: 'Mentoria', titulo: 'Para *corretores.*',
+      mensagem: 'Olá, Leilane! Vim pela sua página e quero saber sobre: {servico}.',
+      acao: 'Saber pelo WhatsApp',
+      itens: [
+        { nome: 'Mentoria SDI', texto: '' },
+        { nome: 'Método IAV', texto: 'Imóvel Além da Vista.' }
+      ]
+    },
+    {
+      id: 'redes', tipo: 'redes', visivel: true,
+      etiqueta: 'Redes', titulo: 'Onde me *acompanhar.*',
+      itens: [
+        { rede: 'Instagram', endereco: '@leilaneadvogada', seguidores: '', link: 'https://www.instagram.com/leilaneadvogada/' },
+        { rede: 'YouTube', endereco: '@LeilaneSchermaAdv', seguidores: '', link: 'https://www.youtube.com/@LeilaneSchermaAdv' }
+      ]
+    }
+  ],
+  chamada: {
+    visivel: true,
+    titulo: 'Fale *comigo.*',
+    botao: 'Enviar mensagem'
+  },
+  rodape: { nota: 'Página de apresentação. Só vira oficial com a aprovação da Leilane.' }
+};
