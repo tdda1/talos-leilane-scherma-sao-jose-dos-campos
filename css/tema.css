@@ -1,59 +1,64 @@
 /* @tema
-   nome: carmim
+   nome: scherma
    composicao: anel
-   fontes: libre-caslon-figtree
+   fontes: instrument-serif-hanken
    seta: simples
    cursor: anel
-   cor: #0F121A
-   fundo: profundo
+   cor: #6E1015
+   fundo: diagonais
    secoes: abertas
+   distribuicao: esquerda
 */
-/* Tema CARMIM: o vermelho da marca dela (#B53136) e o azul-marinho das faixas das artes; marinho profundo na versão escura e branco quente na clara, vermelho nos títulos e marinho no detalhe da clara. Serifa Libre Caslon Display (sem itálico: o destaque do nome e dos títulos vai só na cor) e texto Figtree; cantos 16/28/14.
+/* Tema SCHERMA: a identidade das artes dela: o vermelho das artes (#A6141E) com vinheta mais escura (#6B1213) e o azul-marinho das faixas de texto (#0A0848). Versão escura VERMELHA (como as artes), com letra branca; versão clara branca, com letra marinho e títulos vermelhos. Serifa condensada de alto contraste com itálico (Instrument Serif, o mais perto da serifa das artes) e texto em grotesca leve (Hanken Grotesk); fundo de diagonais finas, que lembram os traços do monograma LS; cantos 6/12/6, retos como as faixas.
    Fundo com profundidade (luz da cor da marca, grade fina e partículas) e seções abertas, sem caixa em volta de texto. */
 :root{
-  --marca:#B53136;
-  --marca-2:#861F25;
-  --noite:#0F121A;
-  --noite-2:#161A24;
-  --sup:#222838;
-  --dia:#FBF8F6;
-  --dia-2:#F3EDEA;
-  --tinta-e:#F5F1EE;
-  --apoio-e:#C9CCD6;
-  --apoio-c:#4F5263;
-  --tinta-c:#1A1B26;
-  --detalhe:#E3BFA6;
-  --detalhe-c:#1F3A68;
-  --serifa:'Libre Caslon Display',Georgia,'Times New Roman',serif;
-  --sans:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --canto:16px;
-  --canto-g:28px;
-  --canto-p:14px;
+  --marca:#A6141E;
+  --marca-2:#6B1213;
+  --noite:#6E1015;
+  --noite-2:#600D12;
+  --sup:#4E0A0F;
+  --dia:#FBF8F7;
+  --dia-2:#F4ECEA;
+  --tinta-e:#FFF8F7;
+  --apoio-e:#F6D3CF;
+  --apoio-c:#3E3F63;
+  --tinta-c:#0A0848;
+  --detalhe:#FFE6E1;
+  --detalhe-c:#0A0848;
+  --serifa:'Instrument Serif',Georgia,'Times New Roman',serif;
+  --sans:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --canto:6px;
+  --canto-g:12px;
+  --canto-p:6px;
   --sombra-cartao:none;
   --sel-f:var(--detalhe);--sel-t:var(--noite);
   --pular-f:var(--tinta-e);--pular-t:var(--noite);
-  --previa-f:rgba(15,18,26,.86);--previa-borda:var(--detalhe);--previa-t:var(--tinta-e);
-  --halo-1:245,200,196;--halo-2:200,210,235;
-  --capa-f:#0B0D13;--ct-f:var(--marca-2);--ct-t:#FFF6F5;--ct-a:#FBE3E2;--mini-f:var(--sup);
+  --previa-f:rgba(110,16,21,.86);--previa-borda:var(--detalhe);--previa-t:var(--tinta-e);
+  --halo-1:255,226,222;--halo-2:255,240,236;
+  --capa-f:#3E070A;--ct-f:var(--marca-2);--ct-t:#FFF6F5;--ct-a:#FBDDDA;--mini-f:var(--sup);
   --idx-f:var(--sup);--idx-t:var(--tinta-e);--idx-t-on:var(--noite);--idx-brilho:var(--detalhe);
   --faixa-f:var(--sup);--faixa-t:var(--tinta-e);--faixa-a:var(--detalhe);
-  --pn-a:var(--marca);--pn-b:var(--marca-2);--pn-tinta:#FFF6F5;--pn-apoio:#FBE3E2;--pn-realce:#FFE0DE;
-  --pn-bt-f:#FFF6F5;--pn-bt-t:#861F25;--pn-bt-h:#FFFFFF;--pn-brilho:#FFD9CF;--pn-aro:rgba(255,246,245,.9);
-  --tela-f:var(--noite);--veu-dlg:rgba(15,18,26,.72)
+  --pn-a:var(--marca);--pn-b:var(--marca-2);--pn-tinta:#FFF6F5;--pn-apoio:#FBDDDA;--pn-realce:#FFFFFF;
+  --pn-bt-f:#FFF6F5;--pn-bt-t:#0A0848;--pn-bt-h:#FFFFFF;--pn-brilho:#FFE3DE;--pn-aro:rgba(255,246,245,.9);
+  --tela-f:var(--noite);--veu-dlg:rgba(110,16,21,.72)
 }
-html[data-modo="escuro"]{--base:var(--noite);--alt:var(--noite-2);--painel-c:var(--sup);--tinta:var(--tinta-e);--apoio:var(--apoio-e);--realce:#F2958E;
-  --macio:rgba(245,241,238,.06);--macio-2:rgba(245,241,238,.12);--guia:rgba(201,204,214,.1);--cartao:var(--sup);
-  --bt-f:var(--tinta-e);--bt-t:var(--noite);--bt-h:#FFFFFF;--luz:rgba(227,191,166,.08);--folha:var(--sup);--brilho:var(--detalhe);--erro:#F4A5A0;--aro:rgba(245,241,238,.9);--aro-luz:245,241,238;--veu:15,18,26;--veu-a:.6;
-  --luz-frente:var(--luz);--dlg-f:var(--sup);--anel-campo:rgba(201,204,214,.6);--erro-p:#F4A5A0;
-  --fundo-luz-a:rgba(181,49,54,.34);--fundo-luz-b:rgba(227,191,166,.1);--fundo-alto:#181C29;--fundo-baixo:#0A0C12;--fundo-grade:rgba(201,204,214,.045);
-  --part-a:rgba(227,191,166,.55);--part-b:rgba(242,149,142,.4);--alt-vela:rgba(22,26,36,.5);--linha-sec:rgba(201,204,214,.16)}
-html[data-modo="claro"]{--base:var(--dia);--alt:var(--dia-2);--painel-c:#FFFFFF;--tinta:var(--tinta-c);--apoio:var(--apoio-c);--realce:#B53136;
-  --macio:rgba(26,27,38,.05);--macio-2:rgba(26,27,38,.1);--guia:rgba(26,27,38,.1);--cartao:#FFFFFF;
-  --sombra-cartao:0 1px 2px rgba(26,27,38,.06),0 6px 14px -6px rgba(26,27,38,.12),0 18px 36px -18px rgba(134,31,37,.2);
-  --bt-f:var(--tinta-c);--bt-t:var(--dia);--bt-h:#2A2E45;--luz:rgba(31,58,104,.07);--folha:#FFFFFF;--brilho:var(--detalhe-c);--erro:#9E2A2F;--aro:var(--tinta-c);--aro-luz:26,27,38;--veu:251,248,246;--veu-a:.62;
-  --luz-frente:rgba(255,255,255,.95);--dlg-f:#FFFFFF;--anel-campo:rgba(26,27,38,.5);--erro-p:#9E2A2F;
-  --fundo-luz-a:rgba(181,49,54,.08);--fundo-luz-b:rgba(31,58,104,.16);--fundo-alto:#F7EEEC;--fundo-baixo:#FAF6F4;--fundo-grade:rgba(134,31,37,.05);
-  --part-a:rgba(31,58,104,.4);--part-b:rgba(181,49,54,.28);--alt-vela:rgba(243,237,234,.55);--linha-sec:rgba(26,27,38,.14)}
-/* desta página: a Libre Caslon Display não tem itálico; o navegador não inventa um (nada de itálico falso inclinado):
-   a palavra de destaque do nome e dos títulos sai reta e só na cor de realce */
-html{font-synthesis:none}
+html[data-modo="escuro"]{--base:var(--noite);--alt:var(--noite-2);--painel-c:var(--sup);--tinta:var(--tinta-e);--apoio:var(--apoio-e);--realce:#FFD9D3;
+  --macio:rgba(255,248,247,.06);--macio-2:rgba(255,248,247,.12);--guia:rgba(246,211,207,.1);--cartao:var(--sup);
+  --bt-f:var(--tinta-e);--bt-t:var(--noite);--bt-h:#FFFFFF;--luz:rgba(255,230,225,.08);--folha:var(--sup);--brilho:var(--detalhe);--erro:#FFD0C8;--aro:rgba(255,248,247,.9);--aro-luz:255,248,247;--veu:110,16,21;--veu-a:.6;
+  --luz-frente:var(--luz);--dlg-f:var(--sup);--anel-campo:rgba(246,211,207,.6);--erro-p:#FFD0C8;
+  --fundo-luz-a:rgba(166,20,30,.55);--fundo-luz-b:rgba(255,230,225,.1);--fundo-alto:#8F1417;--fundo-baixo:#4A090D;--fundo-grade:rgba(246,211,207,.045);
+  --part-a:rgba(255,230,225,.55);--part-b:rgba(255,217,211,.4);--alt-vela:rgba(96,13,18,.5);--linha-sec:rgba(246,211,207,.16)}
+html[data-modo="claro"]{--base:var(--dia);--alt:var(--dia-2);--painel-c:#FFFFFF;--tinta:var(--tinta-c);--apoio:var(--apoio-c);--realce:#A6141E;
+  --macio:rgba(10,8,72,.05);--macio-2:rgba(10,8,72,.1);--guia:rgba(10,8,72,.1);--cartao:#FFFFFF;
+  --sombra-cartao:0 1px 2px rgba(10,8,72,.06),0 6px 14px -6px rgba(10,8,72,.12),0 18px 36px -18px rgba(107,18,19,.2);
+  --bt-f:var(--tinta-c);--bt-t:var(--dia);--bt-h:#14117A;--luz:rgba(10,8,72,.07);--folha:#FFFFFF;--brilho:var(--detalhe-c);--erro:#A6141E;--aro:var(--tinta-c);--aro-luz:10,8,72;--veu:251,248,247;--veu-a:.62;
+  --luz-frente:rgba(255,255,255,.95);--dlg-f:#FFFFFF;--anel-campo:rgba(10,8,72,.5);--erro-p:#A6141E;
+  --fundo-luz-a:rgba(166,20,30,.08);--fundo-luz-b:rgba(10,8,72,.16);--fundo-alto:#F7EFEE;--fundo-baixo:#FBF7F6;--fundo-grade:rgba(107,18,19,.05);
+  --part-a:rgba(10,8,72,.4);--part-b:rgba(166,20,30,.28);--alt-vela:rgba(244,236,234,.55);--linha-sec:rgba(10,8,72,.14)}
+/* desta página: na versão escura (vermelha) as diagonais e a grade saem brancas e finas, como os traços do monograma LS
+   das artes; a Instrument Serif só tem o peso 400: o navegador não inventa negrito */
+html[data-modo="escuro"]{--fundo-diag:rgba(255,248,247,.07);--fundo-grade:rgba(255,248,247,.05)}
+html{font-synthesis-weight:none}
+/* desta página: a FAIXA MARINHO das artes dela (#0A0848 atrás de uma linha de texto, cantos retos): a linha de
+   apresentação da abertura sai nela, com letra branca, nas duas versões */
+.ab-linha{justify-self:start;max-width:none;padding:5px 12px 6px;background:#0A0848;color:#FFFFFF;border-radius:0;line-height:1.45;letter-spacing:.005em}

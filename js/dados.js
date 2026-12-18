@@ -27,6 +27,13 @@ window.LK_DADOS = {
   },
   blocos: [
     {
+      // a frase é dela, do post de 02/12/2026 sobre a mentoria; sem promessa de ganho
+      id: 'sobre', tipo: 'sobre', visivel: true, indice: 'Sobre',
+      etiqueta: 'Sobre a mentoria', titulo: 'Além do *conteúdo.*',
+      paragrafos: ['A mentoria precisa deixar algo que vai além do conteúdo: a capacidade de pensar, analisar, argumentar e construir os próprios caminhos.'],
+      atendimento: 'Em São José dos Campos (SP).'
+    },
+    {
       id: 'mentoria', tipo: 'servicos', visivel: true, indice: 'Mentoria',
       etiqueta: 'Mentoria', titulo: 'Para *corretores.*',
       mensagem: 'Olá, Leilane! Vim pela sua página e quero saber sobre: {servico}.',
@@ -34,6 +41,16 @@ window.LK_DADOS = {
       itens: [
         { nome: 'Mentoria SDI', texto: '' },
         { nome: 'Método IAV', texto: 'Imóvel Além da Vista.' }
+      ]
+    },
+    {
+      // vídeos do canal dela, com a capa pública do próprio vídeo, inteira (1280 × 720, em WebP)
+      id: 'videos', tipo: 'videos', visivel: true, indice: 'Vídeos',
+      etiqueta: 'No YouTube', titulo: 'Aulas e *conversas.*',
+      itens: [
+        { titulo: 'Os segredos por trás de uma venda de sucesso · Schermacast, episódio 2', origem: 'YouTube · Schermacast', link: 'https://www.youtube.com/watch?v=3O1B-KnZSbc', capa: { src: 'assets/video-3O1B-KnZSbc.webp', largura: 1280, altura: 720 } },
+        { titulo: 'Leilão judicial ou extrajudicial? Entenda a diferença · Aula 2', origem: 'YouTube · Aula', link: 'https://www.youtube.com/watch?v=WGgr7jGwsys', capa: { src: 'assets/video-WGgr7jGwsys.webp', largura: 1280, altura: 720 } },
+        { titulo: 'Como comprar imóveis de leilão da Caixa Econômica Federal · Aula 3', origem: 'YouTube · Aula', link: 'https://www.youtube.com/watch?v=R9CeOu5QzgA', capa: { src: 'assets/video-R9CeOu5QzgA.webp', largura: 1280, altura: 720 } }
       ]
     },
     {

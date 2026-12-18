@@ -376,6 +376,15 @@ main{display:block}
 .rv-on .rv.on .mini img{transform:scale(1.1);transition:transform 9s cubic-bezier(.16,.6,.3,1)}
 @media (hover:hover){.video:hover .mini img,.rv-on .rv.on .video:hover .mini img{transform:scale(1.2);transition:transform .9s var(--ease)}}
 .video-nome{display:block;margin-top:7px;font:500 15px/1.4 var(--sans);overflow-wrap:break-word}
+/* vídeo com capa (YouTube): a imagem 16:9 em cima, o título e o indicador embaixo; selo redondo de tocar */
+.video-capa{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"capa capa" "txt vai";row-gap:14px;padding:12px 16px 16px 12px}
+.video-capa .capa-v{grid-area:capa;position:relative;display:block;aspect-ratio:16/9;overflow:hidden;border-radius:var(--canto);background:var(--mini-f)}
+.video-capa .capa-v img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+@media (hover:hover){.video-capa:hover .capa-v img{transform:scale(1.05)}}
+.video-capa .video-txt{grid-area:txt}.video-capa .vai{grid-area:vai}
+.tocar{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(var(--veu,0,0,0),.55);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.85)}
+.tocar::before{content:"";position:absolute;left:23px;top:19px;border-style:solid;border-width:10px 0 10px 16px;border-color:transparent transparent transparent #fff}
+html[data-secoes="abertas"] .video-capa{padding:18px 0}
 
 /* 5. O ESCRITÓRIO: cartão largo, painel marinho; o anel do site aparece num canto e abre */
 #escritorio .etq{margin-bottom:18px}
@@ -561,7 +570,7 @@ html.com-rascunho .ab{padding-top:var(--faixa-h,44px)}
    As cores vêm do tema: --fundo-luz-a/b, --fundo-alto/baixo, --fundo-grade, --part-a/b,
    --alt-vela e --linha-sec.
    ========================================================== */
-html[data-fundo="profundo"] body{background:transparent}
+html[data-fundo] body{background:transparent}
 html[data-fundo="profundo"] body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   background:
     radial-gradient(64% 44% at 8% 4%,var(--fundo-luz-a,transparent) 0%,transparent 70%),
@@ -584,8 +593,54 @@ html[data-fundo="profundo"] body::after{content:"";position:fixed;left:0;right:0
   mask-image:linear-gradient(90deg,#000 0,#000 calc(50% - var(--col) / 2 - 24px),rgba(0,0,0,.3) calc(50% - var(--col) / 2 + 24px),rgba(0,0,0,.3) calc(50% + var(--col) / 2 - 24px),#000 calc(50% + var(--col) / 2 + 24px),#000 100%);
   animation:lk-poeira 64s linear infinite}
 @keyframes lk-poeira{to{transform:translate3d(0,-360px,0)}}
-html[data-fundo="profundo"] .tom-b{background:linear-gradient(180deg,transparent 0%,var(--alt-vela,transparent) 24%,var(--alt-vela,transparent) 76%,transparent 100%)}
-html[data-fundo="profundo"] .rod{background:transparent}
+html[data-fundo] .tom-b{background:linear-gradient(180deg,transparent 0%,var(--alt-vela,transparent) 24%,var(--alt-vela,transparent) 76%,transparent 100%)}
+html[data-fundo] .rod{background:transparent}
+
+/* D11 · fundo "arcos": arcos concêntricos finos em volta do anel da abertura, que se apagam com a distância, e uma luz
+   que respira devagar (só opacidade) */
+html[data-fundo="arcos"] body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(circle at 50% 22%,transparent 0,transparent 28%,var(--base) 78%),
+    repeating-radial-gradient(circle at 50% 22%,transparent 0 37px,var(--fundo-arco,color-mix(in srgb,var(--tinta) 9%,transparent)) 37px 38px),
+    radial-gradient(56% 36% at 50% 20%,var(--fundo-luz-a,transparent) 0%,transparent 70%),
+    linear-gradient(180deg,var(--fundo-alto,var(--base)) 0%,var(--base) 48%,var(--fundo-baixo,var(--base)) 100%)}
+html[data-fundo="arcos"] body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(42% 30% at 50% 22%,var(--fundo-luz-b,transparent) 0%,transparent 72%);animation:lk-respira 9s ease-in-out infinite alternate}
+@keyframes lk-respira{from{opacity:.35}to{opacity:1}}
+
+/* D11 · fundo "diagonais": linhas diagonais finas e um brilho estreito que atravessa a tela devagar (só transform) */
+html[data-fundo="diagonais"] body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    repeating-linear-gradient(115deg,var(--fundo-diag,color-mix(in srgb,var(--tinta) 6%,transparent)) 0 1px,transparent 1px 26px),
+    radial-gradient(62% 42% at 94% 6%,var(--fundo-luz-a,transparent) 0%,transparent 70%),
+    radial-gradient(58% 40% at 4% 72%,var(--fundo-luz-b,transparent) 0%,transparent 72%),
+    linear-gradient(180deg,var(--fundo-alto,var(--base)) 0%,var(--base) 48%,var(--fundo-baixo,var(--base)) 100%)}
+html[data-fundo="diagonais"] body::after{content:"";position:fixed;top:-20vh;left:0;width:34vw;height:140vh;z-index:-1;pointer-events:none;
+  background:linear-gradient(90deg,transparent 0%,var(--fundo-brilho,rgba(255,255,255,.045)) 50%,transparent 100%);
+  transform:translate3d(-40vw,0,0) rotate(25deg);animation:lk-varre 18s linear infinite}
+html[data-modo="claro"][data-fundo="diagonais"]{--fundo-brilho:rgba(255,255,255,.55)}
+@keyframes lk-varre{from{transform:translate3d(-40vw,0,0) rotate(25deg)}to{transform:translate3d(140vw,0,0) rotate(25deg)}}
+
+/* D11 · fundo "grao": textura de grão fina (parada) e luz lateral que desliza devagar (só transform) */
+html[data-fundo="grao"] body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    var(--grao) 0 0/180px 180px,
+    radial-gradient(70% 60% at 0% 34%,var(--fundo-luz-a,transparent) 0%,transparent 70%),
+    linear-gradient(180deg,var(--fundo-alto,var(--base)) 0%,var(--base) 48%,var(--fundo-baixo,var(--base)) 100%)}
+html[data-modo="escuro"][data-fundo="grao"]{--grao:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+html[data-modo="claro"][data-fundo="grao"]{--grao:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+html[data-fundo="grao"] body::after{content:"";position:fixed;right:-30vw;top:10vh;width:80vw;height:80vh;z-index:-1;pointer-events:none;
+  background:radial-gradient(closest-side,var(--fundo-luz-b,transparent) 0%,transparent 100%);animation:lk-desliza 22s ease-in-out infinite alternate}
+@keyframes lk-desliza{from{transform:translate3d(0,-8vh,0)}to{transform:translate3d(-6vw,18vh,0)}}
+
+/* D11 · distribuição "centrada": o texto da abertura e os títulos das seções no eixo da figura */
+html[data-dist="centrada"] .ab-txt{justify-items:center;text-align:center}
+html[data-dist="centrada"] .ab-linha{margin-left:auto;margin-right:auto}
+html[data-dist="centrada"] .sec>.etq,html[data-dist="centrada"] .sec>h2,html[data-dist="centrada"] .cf>h2{display:block;text-align:center}
+html[data-dist="centrada"] .servs-acao{text-align:center}
+/* D11 · distribuição "esquerda": tudo alinhado à esquerda (sem alternar) e o aro do anel maior, deslocado para a direita */
+html[data-dist="esquerda"] .lado-d>.etq,html[data-dist="esquerda"] .lado-d>h2{text-align:left}
+html[data-dist="esquerda"] .anel{transform:translate3d(9%,-3%,0) scale(1.12)}
 
 html[data-secoes="abertas"]{--linha-s:var(--linha-sec,var(--guia))}
 html[data-secoes="abertas"] .painel{--tinta:inherit;--apoio:inherit;--realce:inherit;--bt-f:inherit;--bt-t:inherit;--bt-h:inherit;--brilho:inherit;--aro:inherit;border-radius:0;background:none}
