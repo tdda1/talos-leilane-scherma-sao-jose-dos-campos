@@ -1,0 +1,39 @@
+/* Leilane v6.1 · ajustes de 23/12
+   1) cada título de seção com uma montagem das artes dela:
+      Sobre = só reto · Mentoria = caixa alta condensada ("VOCÊ NÃO PRECISA.") ·
+      Vídeos = a faixa marinho embaixo ("Você não precisa…") · Redes = a palavra forte em negrito itálico ("O problema não era…");
+   2) o retrato: o ombro direito dissolve no vermelho e o halo do cabelo sai (assets/retrato-v61.webp, cópia);
+   3) o nome uma vez só no rodapé, na assinatura;
+   4) os dois vãos vazios fecham (depois do Sobre e depois da Aula 3). */
+
+/* 1) Mentoria: caixa alta condensada */
+.tit-caixa{text-transform:uppercase;letter-spacing:-.005em;line-height:.92}
+html[data-dist] #mentoria>h2.tit-caixa{font-size:44px}
+/* 1) Vídeos: a faixa marinho embaixo do título, de ponta a ponta da coluna */
+.tit-faixa{padding-bottom:16px}
+.tit-faixa::after{content:"";display:block;height:12px;margin-top:14px;background:var(--v-mar)}
+/* 1) Redes: "Onde me" reto e "acompanhar." em negrito itálico de texto */
+.tit-forte b{font:italic 700 .86em/1 var(--sans);letter-spacing:-.02em}
+
+/* 4) os vãos: o recuo de baixo do Sobre e dos Vídeos encolhe (somava 84 + 84 px) */
+#sobre,#videos{padding-bottom:clamp(16px,3vh,28px)}
+#mentoria,#redes{padding-top:clamp(48px,7vh,64px)}
+
+/* v6.2 · o anel começa abaixo da assinatura: o conjunto encolhe a partir do pé da cena quando falta altura */
+.conj{scale:var(--enc,1);transform-origin:50% calc(100% + var(--conj-b))}
+
+/* v6.2 · o cartão abre o conteúdo, sem levar ao WhatsApp */
+.serv-d{display:block}
+summary.serv{list-style:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+summary.serv::-webkit-details-marker{display:none}
+summary.serv::marker{content:""}
+summary.serv:focus-visible{outline:2px solid var(--v-mar);outline-offset:4px}
+.serv .vai{transition:transform .4s var(--ease)}
+.serv-d[open] .serv .vai{transform:rotate(90deg)}
+.serv-mais{margin:0;padding:4px 0 20px;max-width:46ch;font:400 16px/1.55 var(--sans);color:var(--apoio)}
+.servs-duvida{display:inline-flex;align-items:center;gap:14px;min-height:44px;margin-top:22px;padding:0;
+  font:500 16px/1.3 var(--sans);color:var(--tinta);text-decoration:underline;text-decoration-color:currentColor;
+  text-underline-offset:6px;text-decoration-thickness:1px;border-radius:0}
+.servs-duvida .vai{width:34px;height:34px}
+html[data-secoes="abertas"] .serv-d[open] .serv{border-bottom:0}
+html[data-secoes="abertas"] .serv-d[open]{border-bottom:1px solid rgba(255,255,255,.28)}

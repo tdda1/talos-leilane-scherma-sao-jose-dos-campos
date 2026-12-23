@@ -1,0 +1,129 @@
+/* Leilane v6.0 · a identidade das artes dela (23/12)
+   - campo: o VERMELHO das artes (#A6141E) com a vinheta escura nos cantos e o monograma "LS" tom sobre tom ao fundo;
+   - textura de tribunal: o martelo da arte "O problema não era o Direito", recortado sem texto, tom sobre tom;
+   - assinatura das artes: "LEILANE SCHERMA" em caixa alta pequena à esquerda e os três quadradinhos à direita;
+   - títulos em serifa condensada BRANCA, numa cor só (o itálico é da própria arte, branco também);
+   - a faixa azul-marinho (#0A0848, cantos retos) numa frase de destaque, fora dos títulos;
+   - botão próprio: retângulo branco reto com o quadrado marinho da seta (sem pílula, sem círculo).
+   Versão clara = o vermelho vivo das artes; versão escura = o vermelho quase preto da vinheta. Letra branca nas duas.
+   Sem número, sem círculo, sem caixa em volta de texto (D11); o anel com o corpo fica (D10). */
+
+:root{--v-mar:#0A0848;--v-branco:#FFFFFF;--v-apoio:rgba(255,246,245,.82);
+  --forma:0;--forma-barra:0;--forma-aba:0;--forma-p:0}
+
+/* ---------- as duas versões, ambas vermelhas, letra branca ---------- */
+html[data-modo="claro"],html[data-modo="escuro"]{
+  --tinta:#FFFFFF;--apoio:var(--v-apoio);--realce:#FFFFFF;--brilho:#FFFFFF;
+  --macio:rgba(255,255,255,.07);--macio-2:rgba(255,255,255,.13);--guia:rgba(255,255,255,.14);--cartao:transparent;--sombra-cartao:none;
+  --bt-f:#FFFFFF;--bt-t:var(--v-mar);--bt-h:#FFF3F1;--aro:rgba(255,255,255,.9);--aro-luz:255,255,255;
+  --erro:#FFD0C8;--erro-p:#FFD0C8;--linha-sec:rgba(255,255,255,.2);--anel-campo:rgba(255,255,255,.6);
+  --fundo-diag:transparent;--fundo-grade:transparent;--part-a:transparent;--part-b:transparent}
+html[data-modo="claro"]{--base:#A6141E;--alt:#9A121B;--painel-c:#8C1017;--folha:#8C1017;--dlg-f:#8C1017;
+  --veu:166,20,30;--veu-a:.6;--fundo-alto:#B01821;--fundo-baixo:#8E1118;--alt-vela:rgba(140,16,23,.4)}
+html[data-modo="escuro"]{--base:#2A0508;--painel-c:#3A070B;--folha:#3A070B;--dlg-f:#3A070B;
+  --veu:42,5,8;--veu-a:.6;--fundo-alto:#4A090D;--fundo-baixo:#1C0406;--alt-vela:rgba(28,4,6,.5)}
+html[data-modo="escuro"]{--alt:#220407}
+body{background:var(--base);color:var(--tinta)}
+
+/* fundo da página: a vinheta das artes e o monograma LS tom sobre tom (no lugar das diagonais) */
+html[data-fundo="diagonais"] body::before{
+  background:radial-gradient(ellipse 120% 80% at 50% 30%,#B81A23 0,#A6141E 38%,#7E1016 78%,#5A0B10 100%)}
+html[data-modo="escuro"][data-fundo="diagonais"] body::before{
+  background:radial-gradient(ellipse 120% 80% at 50% 30%,#4E0A0F 0,#36070A 45%,#1C0406 100%)}
+html[data-fundo="diagonais"] body::after{content:"LS";top:auto;bottom:-8vh;left:auto;right:-14vw;width:auto;height:auto;
+  background:none;font:italic 400 min(150vw,640px)/.8 var(--serifa);letter-spacing:-.06em;color:rgba(255,255,255,.055);
+  -webkit-mask-image:none;mask-image:none;animation:none;transform:none}
+.fios{display:none}
+
+/* ---------- abertura ---------- */
+.ab{background:transparent}
+.ab-tex{position:absolute;right:-6%;bottom:-2%;z-index:1;width:min(78vw,380px);aspect-ratio:480/526;pointer-events:none;
+  background:url(../assets/martelo.webp) center/cover no-repeat;opacity:.34;mix-blend-mode:luminosity;
+  -webkit-mask-image:radial-gradient(ellipse 62% 60% at 58% 52%,#000 30%,transparent 78%);
+  mask-image:radial-gradient(ellipse 62% 60% at 58% 52%,#000 30%,transparent 78%)}
+html[data-modo="escuro"] .ab-tex{opacity:.22}
+/* a assinatura das artes, logo abaixo do topo */
+.ab-assina{position:absolute;z-index:8;left:var(--lado,24px);right:var(--lado,24px);top:calc(var(--h-topo,64px) + 4px);
+  display:flex;align-items:center;justify-content:space-between;pointer-events:none;
+  font:600 14px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#FFFFFF;animation:ab-surge .9s var(--ease) .3s both}
+.ab-assina i{display:flex;gap:4px}
+.ab-assina i b{display:block;width:7px;height:7px;background:#FFFFFF}
+.ab-txt::before{background:linear-gradient(to bottom,rgba(0,0,0,0),rgba(40,4,8,.42) 60%,rgba(40,4,8,.55))!important}
+html[data-modo="claro"] .ab-txt::before{background:linear-gradient(to bottom,rgba(90,11,16,0),rgba(90,11,16,.38) 60%,rgba(90,11,16,.5))!important}
+.ab-nome,.ab-nome em{color:#FFFFFF}
+.ab-nome em{font-style:italic}
+.ab-linha{margin-top:16px;background:var(--v-mar);color:#FFFFFF;font:500 15px/1.4 var(--sans)}
+.ab-local{color:var(--v-apoio)}
+
+/* o botão da Leilane: retângulo branco reto e o quadrado marinho da seta (forma própria do projeto) */
+.bt{border-radius:0;height:56px;padding:0 0 0 22px;justify-content:space-between;gap:16px;background:#FFFFFF;color:var(--v-mar);
+  font:600 15px/1 var(--sans);letter-spacing:.01em}
+.bt:hover{background:#FFF3F1}
+.bt:focus-visible{border-radius:0;outline:2px solid #FFFFFF}
+.bt .seta{width:56px;height:56px;padding:22px 14px;box-sizing:border-box;background:var(--v-mar);color:#FFFFFF}
+.ab-bt{justify-self:stretch;margin-top:24px}
+/* "Ver os links" sai: a chamada das artes dela, com um fio que desce */
+.ver{border-radius:0;color:#FFFFFF;justify-self:start;padding:0;margin-top:10px}
+.ver i{width:1px;height:18px;border-radius:0;background:#FFFFFF}
+
+/* ---------- seções: títulos brancos numa cor só; itálico branco ---------- */
+h2,.tit{color:#FFFFFF}
+h2 em,html[data-destaque] .tit em{color:inherit;font-style:italic}
+.etq,.tipo{color:var(--v-apoio)}
+#mentoria>h2{border-left-color:#FFFFFF}
+/* a faixa marinho das artes numa frase de destaque, fora do título */
+.faixa{background:var(--v-mar);color:#FFFFFF;padding:2px 7px 3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.sobre-at i{border-radius:0;box-shadow:none;background:#FFFFFF;width:7px;height:7px}
+
+/* serviços e redes: sem número nem círculo; o quadrado marinho com a seta fina, linha fina embaixo */
+html[data-secoes="abertas"] .servs{border-bottom:0}
+html[data-secoes="abertas"] .serv{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"nome vai" "txt vai" "acao vai";
+  column-gap:18px;padding:18px 0;border-top:0;border-bottom:1px solid rgba(255,255,255,.28)}
+.serv-n{display:none}
+.rede{padding:18px 0;border-bottom:1px solid rgba(255,255,255,.28)}
+.vai{width:40px;height:40px;border-radius:0;box-shadow:none;background:var(--v-mar)}
+.vai::before{inset:auto;left:50%;top:50%;width:8px;height:8px;border-radius:0;background:none;
+  border-top:1.5px solid #FFFFFF;border-right:1.5px solid #FFFFFF;transform:translate(-65%,-50%) rotate(45deg)}
+.vai::after{content:"";position:absolute;left:12px;right:12px;top:50%;height:1.5px;margin-top:-.75px;background:#FFFFFF}
+
+/* vídeos: o "tocar" sai do círculo para o quadrado marinho */
+.tocar{border-radius:0!important;background:var(--v-mar)!important}
+
+/* ---------- fecho: a voz da arte "Aqui, eu falo de prática real." ---------- */
+.cf{background:transparent}
+.cf-anel{display:none}
+.cf-pre{position:relative;align-self:flex-start;margin:0 0 10px;font:500 16px/1.3 var(--sans);color:#FFFFFF}
+.cf-tit{font-style:normal}
+.cf-frase{position:relative;max-width:22ch;margin:20px 0 0;align-self:flex-end;text-align:right;font:400 22px/1.3 var(--serifa);color:#FFFFFF}
+.cf-bt{margin-top:clamp(28px,5vh,44px)}
+
+/* ---------- rodapé: a linha de assinatura das artes ---------- */
+.rod{background:transparent}
+.rod-nome,.rod-adv{display:none}
+.rod-assina{margin:0 var(--lado);font:500 14px/1.5 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#FFFFFF}
+.rod-assina b{font-weight:700}
+.rod-linha{margin-top:28px}
+.rod-linha span:first-child{color:#FFFFFF}
+
+/* índice: sem a pílula, o traço reto */
+.idx-pil{border-radius:0!important}
+
+/* topo: a etiqueta PRÉVIA reta, o botão de versão com canto reto */
+.previa{border-radius:0!important}
+.ic{border-radius:0!important}
+
+/* v6.0 · ajuste da captura 12h4x: o martelo atrás do retrato some; vai à esquerda, na altura do ombro, como na arte
+   (lá ele fica embaixo à esquerda), tom sobre tom e visível no espaço livre ao lado do anel */
+.ab-tex{right:auto;left:-18%;bottom:auto;top:36%;width:min(70vw,330px);opacity:.42;mix-blend-mode:luminosity;
+  -webkit-mask-image:radial-gradient(ellipse 58% 56% at 50% 50%,#000 34%,transparent 80%);
+  mask-image:radial-gradient(ellipse 58% 56% at 50% 50%,#000 34%,transparent 80%)}
+html[data-modo="escuro"] .ab-tex{opacity:.3}
+/* o martelo de ponta a ponta embaixo, atrás do nome, como na arte (a cabeça do martelo à direita, a base embaixo) */
+.ab-tex{left:0;right:0;top:auto;bottom:0;width:100%;opacity:.5;mix-blend-mode:normal;
+  -webkit-mask-image:linear-gradient(to top,#000 0,#000 45%,transparent 92%);mask-image:linear-gradient(to top,#000 0,#000 45%,transparent 92%)}
+html[data-modo="escuro"] .ab-tex{opacity:.28}
+/* a textura de tribunal vai para o fecho "prática real.": na abertura o retrato e o nome a cobriam */
+.cf .ab-tex{left:auto;right:-10%;top:auto;bottom:4%;width:min(92vw,440px);opacity:.55;z-index:0;
+  -webkit-mask-image:radial-gradient(ellipse 60% 58% at 58% 46%,#000 36%,transparent 82%);mask-image:radial-gradient(ellipse 60% 58% at 58% 46%,#000 36%,transparent 82%)}
+html[data-modo="escuro"] .cf .ab-tex{opacity:.32}
+.cf>*:not(.ab-tex){position:relative;z-index:1}

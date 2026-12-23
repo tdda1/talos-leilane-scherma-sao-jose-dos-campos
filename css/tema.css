@@ -62,3 +62,19 @@ html{font-synthesis-weight:none}
 /* desta página: a FAIXA MARINHO das artes dela (#0A0848 atrás de uma linha de texto, cantos retos): a linha de
    apresentação da abertura sai nela, com letra branca, nas duas versões */
 .ab-linha{justify-self:start;max-width:none;padding:5px 12px 6px;background:#0A0848;color:#FFFFFF;border-radius:0;line-height:1.45;letter-spacing:.005em}
+
+/* Forma própria da Leilane (trava de 23/12, sem pílula): a folha, dois cantos curvos em diagonal e dois retos */
+:root{--forma:12px 0;--forma-barra:12px 0;--forma-aba:10px 0;--forma-p:6px 0}
+
+/* Montagem própria por seção (trava de 23/12: nenhuma composição de título repetida entre seções).
+   Sobre: etiqueta acima, como já era. Mentoria: sem etiqueta, título menor dentro de um fio vertical. Vídeos: título
+   primeiro e a etiqueta embaixo. Redes: etiqueta com um traço antes e título menor. Fale comigo: como já era */
+#mentoria>.etq{display:none}
+#mentoria>h2{font-size:34px;margin-top:0;border-left:2px solid var(--realce);padding-left:16px;text-align:left}
+html[data-dist] #videos{display:flex;flex-direction:column}
+html[data-dist] #videos>*{order:3}
+html[data-dist] #videos>h2{order:1;font-size:36px;margin-top:0;margin-bottom:10px}
+html[data-dist] #videos>.etq{order:2;margin-bottom:26px}
+html[data-dist] #redes>.etq{display:flex;align-items:center;gap:12px}
+#redes>.etq::before{content:"";flex:none;width:28px;height:1px;background:currentColor}
+html[data-dist] #redes>h2{font-size:30px}
