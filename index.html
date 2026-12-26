@@ -1,225 +1,42 @@
-<!doctype html>
-<html lang="pt-BR" data-modo="escuro" data-cursor="anel" data-fundo="diagonais" data-secoes="abertas" data-dist="esquerda">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leilane Scherma | Mentora de corretores de imóveis · Página de links</title>
-<meta name="description" content="Leilane Scherma, mentora de corretores de imóveis em São José dos Campos (SP): Mentoria SDI, Método IAV, contato pelo WhatsApp e redes.">
-<meta name="theme-color" content="#A6141E">
-<!-- PRÉVIA: fora dos buscadores -->
-<meta name="robots" content="noindex, nofollow">
-<meta property="og:type" content="profile">
-<meta property="og:locale" content="pt_BR">
-<meta property="og:site_name" content="Leilane Scherma">
-<meta property="og:title" content="Leilane Scherma | Mentora de corretores de imóveis">
-<meta property="og:description" content="Mentoria para corretores de imóveis">
-<meta property="og:image" content="https://tdda1.github.io/talos-leilane-scherma-sao-jose-dos-campos/assets/og.jpg">
-<meta property="og:url" content="https://tdda1.github.io/talos-leilane-scherma-sao-jose-dos-campos/">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:ital,wght@0,300;0,400;0,500;0,600;1,700&display=swap" rel="stylesheet">
-<!-- antes da primeira pintura:
-     (1) a versão escolhida, clara ou escura (a escura é a padrão); ?modo=claro ou ?modo=escuro mostra uma versão só
-         naquela visita, sem guardar a escolha no aparelho (para fotografar e revisar);
-     (2) carregamento + vinheta, uma vez por sessão: nas visitas seguintes a página abre direto.
-         Não tocam com ?sem-vinheta nem com endereço de seção (#). Com movimento reduzido, só um apagar de 0,5 s.
-         A subida do nome espera as fontes, no máximo 1,2 s.
-     Sem este script não há vinheta: a abertura aparece direto. -->
-<script>(function(d){try{var q=location.search.match(/[?&]modo=(claro|escuro)\b/),m=q?q[1]:localStorage.getItem("l05-modo");if(m==="escuro"||m==="claro")d.setAttribute("data-modo",m)}catch(e){}
-try{if(location.search.indexOf("sem-vinheta")>-1||location.hash.length>1)return;var v=null;try{v=sessionStorage.getItem("l05-vinheta")}catch(e){}if(v==="1")return;try{sessionStorage.setItem("l05-vinheta","1")}catch(e){}d.className+=" vin-on"+(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches?" vin-calma":"");var ok=function(){d.className+=" fontes"};try{Promise.race([document.fonts.load("400 40px 'Instrument Serif'"),new Promise(function(r){setTimeout(r,1200)})]).then(ok,ok)}catch(e){ok()}}catch(e){}})(document.documentElement);</script>
-<link rel="preload" as="image" href="assets/retrato-v61.webp" type="image/webp" fetchpriority="high">
-<link rel="stylesheet" href="css/base.css?v=cbf3e577">
-<link rel="stylesheet" href="css/tema.css?v=c8af2632">
-<link rel="stylesheet" href="css/v6.css?v=600">
-<link rel="stylesheet" href="css/v61.css?v=622">
-<!-- sem JavaScript tudo funciona, menos a troca de versão (o botão some); carregamento e vinheta não existem -->
-<noscript><style>.modo,.vin{display:none!important}</style></noscript>
-</head>
-<body>
-
-<!-- a seta (desenho escolhido pelo tema; no hover e no foco o traço cresce e a ponta avança) -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <symbol id="i-seta" viewBox="0 0 32 12" overflow="visible">
-    <path d="M2 6H25" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" vector-effect="non-scaling-stroke" style="transform-origin:2px 6px;transform:scaleX(var(--seta-s,1))"/>
-    <path d="M20.5 1.5 25 6l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="transform:translateX(var(--seta-x,0px))"/>
-  </symbol>
-</svg>
-
-<!-- CARREGAMENTO + VINHETA (uma vez por sessão): o nome sobe de dentro da máscara, o contador e a barra mostram o
-     progresso real; depois o anel de luz se desenha em volta do nome e a cortina sobe abrindo a página.
-     "Pular" ou qualquer toque, tecla ou rolagem leva direto à página. A abertura já está pintada atrás. -->
-<div class="vin" id="vin">
-  <svg class="vin-anel" viewBox="0 0 200 200" fill="none" aria-hidden="true"><circle class="vin-aro" cx="100" cy="100" r="96" pathLength="1" transform="rotate(-90 100 100)"/></svg>
-  <div class="vin-txt" aria-hidden="true">
-    <div class="vin-nome"><span>Leilane Scherma</span></div>
-    <div class="vin-sub"><span>Mentora de corretores de imóveis</span></div>
-  </div>
-  <div class="vin-base" aria-hidden="true"><span class="vin-num" id="vin-num">0</span><i class="vin-barra"><b id="vin-barra"></b></i></div>
-  <button class="vin-pular" id="vin-pular" type="button">Pular</button>
-</div>
-
-<a class="pular" href="#links">Pular para o conteúdo</a>
-
-<!-- fios verticais: quase invisíveis, somem nas pontas e ocupam a tela inteira -->
-<div class="fios" aria-hidden="true"></div>
-
-<!-- TOPO: transparente e sem caixa; a etiqueta fixa de PRÉVIA numa ponta e o ícone de versão na outra -->
-<div class="topo" id="topo-bar">
-  <span class="previa">PRÉVIA</span>
-  <button class="ic modo" id="modo" type="button" aria-label="Mudar para a versão clara">
-    <svg class="i-lua" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4a7.6 7.6 0 1 0 10.2 10.2Z"/></svg>
-    <svg class="i-sol" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3 7 7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7"/></svg>
-  </button>
-</div>
-
-<div class="col">
-<!-- O conteúdo da coluna é gerado a partir dos dados da página (não edite à mão entre os marcadores).
-     É a versão publicada: a página abre montada, sem depender de JavaScript. -->
-<!-- lk:inicio -->
-<header class="ab" id="topo" style="--fig-r:0.7186">
-  <p class="ab-assina" aria-hidden="true"><span>Leilane Scherma</span><i><b></b><b></b><b></b></i></p>
-  <div class="ab-cena">
-    <div class="conj">
-      <div class="anel-mov" id="anel" aria-hidden="true"><i class="anel"></i></div>
-      <div class="disco"><div class="ab-par" id="par"><div class="ab-masc">
-        <img class="ab-fig" src="assets/retrato-v61.webp" alt="Leilane Scherma de blusa branca, com as mãos unidas, em retrato de estúdio." width="871" height="1212" decoding="async" fetchpriority="high">
-      </div></div></div>
-    </div>
-  </div>
-  <div class="ab-txt">
-    <h1 class="ab-nome" aria-label="Leilane Scherma"><span class="lin" aria-hidden="true"><span class="l" style="--i:0">L</span><span class="l" style="--i:1">e</span><span class="l" style="--i:2">i</span><span class="l" style="--i:3">l</span><span class="l" style="--i:4">a</span><span class="l" style="--i:5">n</span><span class="l" style="--i:6">e</span></span> <span class="lin" aria-hidden="true"><em><span class="l" style="--i:5">S</span><span class="l" style="--i:6">c</span><span class="l" style="--i:7">h</span><span class="l" style="--i:8">e</span><span class="l" style="--i:9">r</span><span class="l" style="--i:10">m</span><span class="l" style="--i:11">a</span></em></span></h1>
-    <p class="ab-linha">Mentoria para corretores de imóveis</p>
-    <p class="ab-local">São José dos Campos · SP</p>
-    <a class="bt ab-bt" href="https://wa.me/5512997146817?text=Ol%C3%A1%2C%20Leilane!%20Vim%20pela%20sua%20p%C3%A1gina%20e%20quero%20saber%20da%20Mentoria%20SDI." target="_blank" rel="noopener">Quero a mentoria <svg class="seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
-    <a class="ver" href="#links">Arrasta e descubra <i aria-hidden="true"></i></a>
-  </div>
-</header>
-
-<main id="links" tabindex="-1">
-<div class="trilho">
-
-<section class="sec tom-b" id="sobre" aria-labelledby="t-sobre">
-  <span class="etq rv">Sobre a mentoria</span>
-  <h2 class="rv tit sobre-tit" id="t-sobre"><span class="pal"><span style="--i:0">Além</span></span> <span class="pal"><span style="--i:1">do</span></span> <span class="pal"><span style="--i:2">conteúdo.</span></span></h2>
-  <p class="sobre-txt rv">A mentoria precisa deixar algo que vai além do conteúdo: <span class="faixa">a capacidade de pensar, analisar, argumentar e construir os próprios caminhos.</span></p>
-  <p class="sobre-at rv"><i aria-hidden="true"></i>Em São José dos Campos (SP).</p>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#a6141e"><meta name="color-scheme" content="only light">
+<title>Leilane Scherma, mentoria para corretores de imóveis</title><meta name="description" content="Mentoria SDI, aulas e conversas de Leilane Scherma para corretores de imóveis. São José dos Campos, SP.">
+<meta property="og:type" content="profile"><meta property="og:locale" content="pt_BR"><meta property="og:url" content="https://tdda1.github.io/talos-leilane-scherma-sao-jose-dos-campos/"><meta property="og:title" content="Leilane Scherma, mentoria para corretores de imóveis"><meta property="og:description" content="Mentoria SDI, aulas e conversas, tudo em um só lugar."><meta property="og:image" content="https://tdda1.github.io/talos-leilane-scherma-sao-jose-dos-campos/img/link.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Leilane Scherma, de blusa branca, sobre fundo vermelho"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icone.webp">
+<link rel="preload" href="f/instrument.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="f/hanken.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.className='js chega'</script>
+<link rel="stylesheet" href="pagina.css?v=8"></head><body>
+<main>
+<section class="abre" id="inicio">
+ <svg class="telha" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 99L200 1L400 99"/></svg>
+ <h1><span>Leilane</span> <span>Scherma</span></h1>
+ <picture><img src="img/abre.webp" width="1087" height="1522" alt="Leilane Scherma, de blusa branca, olha para a câmera" fetchpriority="high"></picture>
+ <p>Mentoria para corretores de imóveis. <span class="nb">São José dos Campos, SP</span></p>
 </section>
 
-<section class="sec lado-d" id="mentoria" aria-labelledby="t-mentoria">
-  <span class="etq rv">Mentoria</span>
-  <h2 class="rv tit tit-caixa" id="t-mentoria"><span class="pal"><span style="--i:0">Para</span></span> <span class="pal"><span style="--i:1">corretores.</span></span></h2>
-  <p class="tipo servs-acao rv">Toque em cada um para saber mais</p>
-  <ul class="servs">
-    <li class="rv">
-      <details class="serv-d">
-        <summary class="serv"><strong class="serv-nome">Mentoria SDI</strong>
-        <i class="vai" aria-hidden="true"></i></summary>
-        <p class="serv-mais">A minha mentoria para corretores de imóveis e profissionais que querem prosperar no mercado. Mais de uma década de Direito Imobiliário levada para a rotina de quem atende, negocia e fecha.</p>
-      </details>
-    </li>
-    <li class="rv">
-      <details class="serv-d">
-        <summary class="serv"><strong class="serv-nome">Método IAV</strong>
-        <span class="serv-txt">Imóvel Além da Vista.</span>
-        <i class="vai" aria-hidden="true"></i></summary>
-        <p class="serv-mais">O meu método para o corretor conduzir cada negócio da proposta ao fechamento.</p>
-      </details>
-    </li>
-  </ul>
-  <a class="servs-duvida rv" href="https://wa.me/5512997146817?text=Ol%C3%A1%2C%20Leilane!%20Vim%20pela%20sua%20p%C3%A1gina%20e%20tenho%20uma%20d%C3%BAvida%20sobre%20a%20Mentoria%20SDI%20ou%20o%20M%C3%A9todo%20IAV." target="_blank" rel="noopener">Tirar uma dúvida pelo WhatsApp <i class="vai" aria-hidden="true"></i></a>
+<section class="guia" id="links">
+ <h2>Puxe uma cadeira</h2>
+ <ul>
+<li style="--w:228px;--d:6;--e:-14px"><a href="https://wa.me/5512997146817?text=Ol%C3%A1%2C%20Leilane%21%20Vim%20pela%20sua%20p%C3%A1gina%20e%20quero%20saber%20da%20mentoria."><img data-src="img/l1.webp" loading="lazy" decoding="async" width="686" height="820" alt=""><span class="t"><b>Mentoria SDI</b><span>Fale comigo no WhatsApp</span></span></a></li>
+<li style="--w:268px;--e:-34px"><a href="https://wa.me/5511997421885?text=Ol%C3%A1%21%20Vim%20pela%20p%C3%A1gina%20da%20Leilane%20e%20quero%20entrar%20na%20lista%20de%20espera%20da%20Mentoria%20SDI."><img data-src="img/l2.webp" loading="lazy" decoding="async" width="804" height="846" alt=""><span class="t"><b>Lista de espera</b><span>Da Mentoria SDI, no WhatsApp</span></span></a></li>
+<li style="--w:200px;--m:50vw;--e:10px"><a href="https://www.instagram.com/leilaneadvogada/"><img data-src="img/l3.webp" loading="lazy" decoding="async" width="634" height="1071" alt=""><span class="t"><b>Instagram</b><span>@leilaneadvogada</span></span></a></li>
+<li style="--w:230px;--d:46;--e:4px"><a href="https://www.youtube.com/@LeilaneSchermaAdv"><img data-src="img/l4.webp" loading="lazy" decoding="async" width="692" height="830" alt=""><span class="t"><b>YouTube</b><span>Aulas e conversas no canal</span></span></a></li>
+<li class="mesa"><a href="https://www.youtube.com/watch?v=3O1B-KnZSbc"><img data-src="img/l5.webp" loading="lazy" decoding="async" width="1220" height="265" alt=""><span class="t"><b>Schermacast</b><span>Os segredos por trás de uma venda de sucesso</span></span></a></li>
+<li style="--w:262px;--m:54vw;--e:-22px"><a href="https://www.youtube.com/watch?v=WGgr7jGwsys"><img data-src="img/l6.webp" loading="lazy" decoding="async" width="788" height="684" alt=""><span class="t"><b>Leilão judicial ou extrajudicial?</b><span>Aula 2, no YouTube</span></span></a></li>
+<li style="--w:150px;--m:38vw;--e:18px"><a href="https://www.youtube.com/watch?v=R9CeOu5QzgA"><img data-src="img/l7.webp" loading="lazy" decoding="async" width="420" height="624" alt=""><span class="t"><b>Como comprar imóveis de leilão da Caixa</b><span>Aula 3, no YouTube</span></span></a></li>
+ </ul>
 </section>
 
-<section class="sec tom-b" id="videos" aria-labelledby="t-videos">
-  <span class="etq rv">No YouTube</span>
-  <h2 class="rv tit tit-faixa" id="t-videos"><span class="pal"><span style="--i:0">Aulas</span></span> <span class="pal"><span style="--i:1">e</span></span> <span class="pal"><span style="--i:2">conversas.</span></span></h2>
-  <ul class="videos">
-    <li class="rv">
-      <a class="video video-capa" href="https://www.youtube.com/watch?v=3O1B-KnZSbc" target="_blank" rel="noopener">
-        <span class="capa-v"><img src="assets/video-3O1B-KnZSbc.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><i class="tocar" aria-hidden="true"></i></span>
-        <span class="video-txt"><span class="tipo">YouTube · Schermacast</span><strong class="video-nome">Os segredos por trás de uma venda de sucesso · Schermacast, episódio 2</strong></span>
-        <i class="vai" aria-hidden="true"></i>
-      </a>
-    </li>
-    <li class="rv">
-      <a class="video video-capa" href="https://www.youtube.com/watch?v=WGgr7jGwsys" target="_blank" rel="noopener">
-        <span class="capa-v"><img src="assets/video-WGgr7jGwsys.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><i class="tocar" aria-hidden="true"></i></span>
-        <span class="video-txt"><span class="tipo">YouTube · Aula</span><strong class="video-nome">Leilão judicial ou extrajudicial? Entenda a diferença · Aula 2</strong></span>
-        <i class="vai" aria-hidden="true"></i>
-      </a>
-    </li>
-    <li class="rv">
-      <a class="video video-capa" href="https://www.youtube.com/watch?v=R9CeOu5QzgA" target="_blank" rel="noopener">
-        <span class="capa-v"><img src="assets/video-R9CeOu5QzgA.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><i class="tocar" aria-hidden="true"></i></span>
-        <span class="video-txt"><span class="tipo">YouTube · Aula</span><strong class="video-nome">Como comprar imóveis de leilão da Caixa Econômica Federal · Aula 3</strong></span>
-        <i class="vai" aria-hidden="true"></i>
-      </a>
-    </li>
-  </ul>
+<section class="alem">
+ <h2>Imóvel além da vista</h2><p>No Método IAV, o corretor aprende a ler o que vem antes da assinatura.</p>
+ <div class="vai"><img class="fala" data-src="img/b2.webp" loading="lazy" decoding="async" width="716" height="937" alt="Leilane explica com as mãos, em uma conversa"><ul class="pares">
+<li><p class="vista"><i>“Só falta a assinatura de um dos herdeiros. Vai ser rapidinho!”</i></p><p class="le">Nem sempre quem procura o corretor para vender um imóvel possui poderes legais para realizar a venda.</p></li>
+<li><p class="vista"><i>Apareceu um processo no imóvel.</i></p><p class="le">Nem toda restrição judicial inviabiliza uma venda.</p></li>
+<li><p class="vista"><i>O imóvel parece pronto para anunciar.</i></p><p class="le">Uma captação estratégica começa pela análise documental.</p></li>
+ </ul></div>
 </section>
 
-<section class="sec lado-d" id="redes" aria-labelledby="t-redes">
-  <span class="etq rv">Redes</span>
-  <h2 class="rv tit tit-forte" id="t-redes"><span class="pal"><span style="--i:0">Onde</span></span> <span class="pal"><span style="--i:1">me</span></span> <span class="pal"><span style="--i:2"><b>acompanhar.</b></span></span></h2>
-  <ul class="redes">
-    <li class="rv">
-      <a class="rede" href="https://www.instagram.com/leilaneadvogada/" target="_blank" rel="noopener">
-        <span class="rede-v">@leilaneadvogada</span>
-        <span class="rede-n">Instagram</span>
-        <i class="vai" aria-hidden="true"></i>
-      </a>
-    </li>
-    <li class="rv">
-      <a class="rede" href="https://www.youtube.com/@LeilaneSchermaAdv" target="_blank" rel="noopener">
-        <span class="rede-v">@LeilaneSchermaAdv</span>
-        <span class="rede-n">YouTube</span>
-        <i class="vai" aria-hidden="true"></i>
-      </a>
-    </li>
-  </ul>
-</section>
-
-<nav class="idx" id="idx" aria-label="Partes da página">
-  <div class="idx-trilho">
-    <i class="idx-pil" aria-hidden="true"></i>
-    <a href="#topo" data-sec="topo"><i></i><span>Início</span></a>
-    <a href="#links" data-sec="links"><i></i><span>Links</span></a>
-    <a href="#sobre" data-sec="sobre"><i></i><span>Sobre</span></a>
-    <a href="#mentoria" data-sec="mentoria"><i></i><span>Mentoria</span></a>
-    <a href="#videos" data-sec="videos"><i></i><span>Vídeos</span></a>
-    <a href="#redes" data-sec="redes"><i></i><span>Redes</span></a>
-  </div>
-</nav>
-
-</div>
-
-<section class="cf lado-d" id="falar" aria-labelledby="t-falar">
-  <i class="ab-tex" aria-hidden="true"></i>
-  <p class="cf-pre rv"><span class="faixa">Aqui, eu falo de</span></p>
-  <h2 class="rv tit cf-tit" id="t-falar"><span class="pal"><span style="--i:0">prática</span></span> <span class="pal"><span style="--i:1">real.</span></span></h2>
-  <p class="cf-frase rv">De atendimento que gera contrato, e contrato que gera autoridade.</p>
-  <a class="bt cf-bt rv" href="https://wa.me/5512997146817?text=Ol%C3%A1%2C%20Leilane!%20Vim%20pela%20sua%20p%C3%A1gina%20e%20quero%20conversar%20sobre%20a%20minha%20carreira%20de%20corretor." target="_blank" rel="noopener">Conversar com a Leilane <svg class="seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
-</section>
-
+<section class="fica"><img data-src="img/b3.webp" loading="lazy" decoding="async" width="720" height="1030" alt="Leilane sorri, de óculos e blusa listrada"><blockquote class="le">A mentoria precisa deixar algo que vai além do conteúdo: a capacidade de pensar, analisar, argumentar e construir os próprios caminhos.</blockquote></section>
 </main>
-
-<footer class="rod">
-  <p class="rod-assina">Leilane Scherma | <b>Direito imobiliário</b></p>
-  <div class="rod-linha">
-    <span>Página de apresentação. Só vira oficial com a aprovação dela.</span>
-  </div>
-  <div class="rod-fim"><span>© 2026</span></div>
-</footer>
-
-<!-- lk:fim -->
-</div>
-
-<script src="js/dados.js?v=80e6f73c" defer></script>
-<script src="js/monta.js?v=3b1c7c51" defer></script>
-<script src="js/main.js?v=60956466" defer></script>
-<script src="js/v62.js?v=621" defer></script>
-</body>
-</html>
+<footer class="fecho"><svg viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 198H60V92L200 6L340 92V198H400"/></svg><b>Leilane Scherma</b><p>São José dos Campos, SP</p><a href="#links">Voltar aos links</a><small>Fotos e frases: Leilane Scherma</small></footer>
+<script src="pagina.js?v=7"></script></body></html>
