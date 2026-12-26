@@ -12,7 +12,7 @@ addEventListener('load', () => setTimeout(vem, 900));
 
 /* uma vez so, quando chega na tela */
 const ve = (s, t) => { const o = new IntersectionObserver(l => l.forEach(x => { if (x.isIntersecting) { x.target.classList.add('on'); o.unobserve(x.target); } }), { threshold: t }); $$(s).forEach(e => o.observe(e)); };
-ve('.guia li', .16); ve('.pares li', .3); ve('.fecho', .3);
+ve('.guia li', .16); ve('.cenas li', .2); ve('.pares li', .3); ve('.fecho', .3);
 
 /* as frases acendem com a rolagem */
 let V = innerHeight; const fr = $$('.le').map(e => { e.innerHTML = e.textContent.trim().split(/\s+/).map(p => `<span>${p}</span>`).join(' '); return { e, s: [...e.children], n: -1, t: 0, h: 1 }; });

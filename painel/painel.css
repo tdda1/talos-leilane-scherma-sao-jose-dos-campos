@@ -64,3 +64,6 @@ details.outras{margin-top:30px}details.outras>summary{list-style:none;cursor:poi
 
 #entrar{background:radial-gradient(70% 55% at 50% 40%,#c42029,#a6141e 55%,#8d0f19)}#aviso .linha{color:#ffbdb4;border-color:#ffbdb4}.sub .mais{color:var(--tinta)}
 @media(min-aspect-ratio:1/1){#entrar img{right:6%;transform:none;height:96%}#entrar::after{inset:60% 0 0}}
+/* cena de video: deitada */
+.mini.larga{width:92px;height:58px;object-position:50% 50%}.sec~.lista~.sec{margin-top:40px}
+.foto img.cena{width:150px;height:84px;object-position:50% 50%}
